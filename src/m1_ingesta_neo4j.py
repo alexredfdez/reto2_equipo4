@@ -128,13 +128,18 @@ def cargar_transferencias():
 
 
 # Ejecutar todo
-# 1. Conectar a Neo4j
-conexion_neo4j()
-# 2. Borrar todo los datos para volver a cargarlos todos
-borrar_todo()
-# 3. Crear restricciones
-crear_restricciones()
-# 4. Cargar nodos (Wallets y Exchanges)
-cargar_nodos()
-# 5. Cargar transferencias
-cargar_transferencias()
+def main():
+    # 1. Conectar a Neo4j
+    conexion_neo4j()
+    # 2. Borrar todo los datos para volver a cargarlos todos
+    borrar_todo()
+    # 3. Crear restricciones
+    crear_restricciones()
+    # 4. Cargar nodos (Wallets y Exchanges)
+    cargar_nodos()
+    # 5. Cargar transferencias
+    cargar_transferencias()
+
+# Ejecutar todo
+if __name__ == "__main__":
+    main()
