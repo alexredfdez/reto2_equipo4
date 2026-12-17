@@ -1,11 +1,15 @@
 # Modulo de ingesta en neo4js -> Lucas
 import pandas as pd
 import json
+import os
 from neo4j import GraphDatabase
+from dotenv import load_dotenv
+from pathlib import Path
 
 # Configuración de credenciales
-URI = "neo4j://localhost:7687"
-AUTH = ("neo4j", "password") 
+load_dotenv(Path(__file__).resolve().parent.parent/ ".env")
+URI = os.getenv("NEO4J_URI")
+AUTH = (os.getenv("NEO4J_USER"), os.getenv("NEO4J_PASS"))
 
 # Crear la instancia del driver
 driver = GraphDatabase.driver(URI, auth=AUTH)
