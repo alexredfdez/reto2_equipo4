@@ -44,7 +44,7 @@ def crear_restricciones():
 
 # 4. Cargar nodos (Wallets y Exchanges)
 def cargar_nodos():
-    df = pd.read_csv("data/nodos_carteras.csv")
+    df = pd.read_csv("data_test/nodos_carteras.csv")
 
     # Limpiar los datos
     df["kyc"] = df["kyc"].astype(str).str.lower() == "true"   # texto -> True o False
@@ -93,7 +93,7 @@ def cargar_nodos():
 
 # 5. Cargar transferencias
 def cargar_transferencias():
-    with open("data/bloques_transacciones.json", encoding="utf-8") as f:
+    with open("data_test/bloques_transacciones.json", encoding="utf-8") as f:
         bloques = json.load(f)
 
     # El archivo viene en bloques. Juntamos todas las transferencias en una sola lista
